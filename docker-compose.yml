@@ -1,0 +1,46 @@
+# Local / self-hosted stack: PostgreSQL and the app (API + web UI on one port).
+#   docker compose up --build      -> http://localhost:8103
+# Secrets come from .env (copy .env.example; the Start App scripts generate one for you).
+# `docker compose down` keeps all data; `docker compose down -v` deletes the database.
+name: skillpath-ai
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: skillpath
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env (see .env.example)}
+      POSTGRES_DB: skillpath
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U skillpath -d skillpath"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      APP_ENV: production
+      DATABASE_URL: postgresql+psycopg://skillpath:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env (see .env.example)}@db:5432/skillpath
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Set JWT_SECRET_KEY in .env (see .env.example)}
+      FRONTEND_URL: http://localhost:${SP_PORT:-8103}
+      BACKEND_URL: http://localhost:${SP_PORT:-8103}
+      # Plain http on localhost: allow the refresh cookie without the Secure flag.
+      COOKIE_SECURE: "false"
+    mem_limit: 768m
+    pids_limit: 256
+    ports:
+      - "127.0.0.1:${SP_PORT:-8103}:8000"
+
+volumes:
+  pgdata:
