@@ -20,8 +20,12 @@ that was not actually exercised.
 | Manual walkthrough in a browser (local server, AI off) | see §2 |
 
 **Not verified:** real calls to Anthropic, OpenAI or Gemini (no paid requests were made; the provider adapters,
-schema validation, guard and fallbacks are covered by mocked tests only). Production deployment status is
-recorded in the README once it has been verified live.
+schema validation, guard and fallbacks are covered by mocked tests only).
+
+**Live deployment (2026-12-17):** https://skillpath-ai-br3e.onrender.com via `render-shared-db.yaml` (free plan,
+shared database, schema `skillpath`, AI not configured). `/api/health/ready` reported database, migration 0001 and
+the catalogue (30 skills, 8 roles) OK; the smoke test passed 24/24 against it; security headers (CSP, HSTS,
+frame and content-type options) were present and API docs were disabled.
 
 ## 2. Functional walkthrough
 

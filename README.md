@@ -7,7 +7,9 @@ key**; AI (Anthropic, OpenAI or Gemini) is optional and only drafts content that
 > SkillPath is a planning and study aid. It does not verify skills, does not promise jobs, interviews, salaries or
 > career outcomes, and its learning plans are suggestions, not guarantees.
 
-**Live demo:** not deployed yet (see [Deployment](#deployment-render)).
+**Live demo:** https://skillpath-ai-br3e.onrender.com — free Render tier (sleeps when idle; the first request can take
+about a minute). Verified 2026-12-17: readiness check plus all 24 end-to-end smoke checks passed. It is a demo on a
+shared free database: use a test account and fictional data only.
 **Repository:** https://github.com/OlehDatsyk/skillpath-ai
 
 ---

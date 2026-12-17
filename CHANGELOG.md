@@ -25,6 +25,9 @@ First public release.
 - Docker image, Docker Compose, Start App scripts for Windows and macOS, Render Blueprints (own or shared free
   database), GitHub Actions CI with a Docker smoke test.
 
+### Deployed
+- Live on Render (free tier, shared database): https://skillpath-ai-br3e.onrender.com — verified with the smoke test.
+
 ### Fixed (during the pre-release audit — see PROJECT_REVIEW.md)
 - New accounts are sent to the onboarding.
 - Regenerating unchanged phases no longer archives and re-adds identical tasks.
